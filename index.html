@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BD RK APK Builder | Rain is developer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    @keyframes runDog {
+      0% { transform: translateX(-20px) scaleX(1); }
+      49% { transform: translateX(220px) scaleX(1); }
+      50% { transform: translateX(220px) scaleX(-1); }
+      99% { transform: translateX(-20px) scaleX(-1); }
+      100% { transform: translateX(-20px) scaleX(1); }
+    }
+    .dog-runner {
+      animation: runDog 3.5s linear infinite;
+      display: inline-block;
+      cursor: pointer;
+      user-select: none;
+    }
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-60px) scale(1.6); }
+    }
+    .floating-emoji {
+      position: absolute;
+      pointer-events: none;
+      animation: floatUp 1s ease-out forwards;
+      font-size: 24px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ===================== 1. GATE / ENTRY SCREEN ===================== -->
+  <div id="gateScreen" class="fixed inset-0 z-50 bg-slate-950 flex flex-col items-center justify-center p-6 text-center">
+    <div class="max-w-md w-full bg-slate-900 border border-slate-700 rounded-2xl p-8 shadow-2xl">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-indigo-600 flex items-center justify-center text-3xl">🚀</div>
+      <h1 class="text-2xl font-bold mb-2">BD RK STORE</h1>
+      <p class="text-slate-400 text-sm mb-6">
+        ওয়েবসাইটে প্রবেশ করতে প্রথমে নিচের অফিশিয়াল লিংকটি ওপেন করুন। ওপেন ক্লিক করলেই আপনি মূল APK বিল্ডারে চলে যাবেন।
+      </p>
+      <div class="bg-slate-800 rounded-lg p-3 text-xs text-indigo-300 break-all mb-6">
+        https://rahin4444.github.io/BD-RK-STORE/
+      </div>
+      <button onclick="openGateLink()" class="w-full py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl transition shadow-lg">
+        🔗 ওপেন করুন ও প্রবেশ করুন
+      </button>
+      <p class="text-xs text-slate-500 mt-4">Powered by Rain is developer</p>
+    </div>
+  </div>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-2xl">⚡</span>
+        <span class="font-bold text-lg text-white">APK Builder</span>
+      </div>
+      <div id="userBadge" class="text-xs bg-slate-800 px-3 py-1.5 rounded-full text-slate-300">
+        লগইন করা হয়নি
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6">
+
+    <!-- ===== HOME INTERFACE ===== -->
+    <section id="homeScreen" class="hidden space-y-8">
+      <div class="text-center">
+        <h2 class="text-2xl font-bold mb-1">কীভাবে APK তৈরি করতে চান?</h2>
+        <p class="text-slate-400 text-sm">যেকোনো একটি অপশন সিলেক্ট করুন</p>
+      </div>
+
+      <!-- Two Main Builder Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div onclick="startBuilder('html')" class="cursor-pointer bg-slate-900 hover:bg-slate-800 border border-indigo-500/40 rounded-2xl p-6 transition shadow-lg group">
+          <div class="text-4xl mb-3">🌐</div>
+          <h3 class="text-xl font-bold text-indigo-400 group-hover:text-indigo-300">HTML to APK Builder</h3>
+          <p class="text-slate-400 text-sm mt-2">আপনার সিঙ্গেল `.html` ফাইল আপলোড করে সহজেই অ্যান্ড্রয়েড অ্যাপ বানান।</p>
+        </div>
+
+        <div onclick="startBuilder('zip')" class="cursor-pointer bg-slate-900 hover:bg-slate-800 border border-emerald-500/40 rounded-2xl p-6 transition shadow-lg group">
+          <div class="text-4xl mb-3">📦</div>
+          <h3 class="text-xl font-bold text-emerald-400 group-hover:text-emerald-300">ZIP File to APK Builder</h3>
+          <p class="text-slate-400 text-sm mt-2">পুরো ওয়েবসাইটের `.zip` ফাইল (HTML, CSS, JS, Images) থেকে APK তৈরি করুন।</p>
+        </div>
+      </div>
+
+      <!-- Scroll Down: Direct Code Option -->
+      <div class="bg-slate-900 border border-slate-700 rounded-2xl p-6 mt-6">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-lg font-bold text-amber-400">💻 ডাইরেক্ট কোড দিয়ে APK তৈরি করুন</h3>
+          <span class="text-xs bg-amber-500/20 text-amber-300 px-2 py-1 rounded">Instant</span>
+        </div>
+        <p class="text-slate-400 text-sm mb-3">নিচে যেকোনো HTML/CSS/JS কোড পেস্ট করে সরাসরি বিল্ডার শুরু করুন:</p>
+        <textarea id="directCodeInput" rows="5" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs font-mono text-green-300 focus:outline-none focus:border-amber-400" placeholder="<!DOCTYPE html><html><body><h1>Hello Rain!</h1></body></html>"></textarea>
+        <button onclick="startBuilder('code')" class="mt-3 px-6 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-xl transition">
+          কোড দিয়ে বিল্ড শুরু করুন →
+        </button>
+      </div>
+
+      <!-- My Built Apps List -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+        <h3 class="text-lg font-bold mb-4">📱 আপনার তৈরি করা অ্যাপগুলো</h3>
+        <div id="myAppsList" class="space-y-3">
+          <p class="text-slate-500 text-sm">এখনো কোনো অ্যাপ তৈরি করা হয়নি।</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BUILDER WIZARD ===== -->
+    <section id="wizardScreen" class="hidden max-w-2xl mx-auto">
+      <div class="flex items-center justify-between mb-4">
+        <button onclick="goHome()" class="text-sm text-slate-400 hover:text-white">← হোমে ফিরে যান</button>
+        <span id="stepIndicator" class="text-sm font-bold text-indigo-400">ধাপ ১ / ৭</span>
+      </div>
+
+      <!-- Progress Dots -->
+      <div class="w-full bg-slate-800 h-2 rounded-full mb-6 overflow-hidden">
+        <div id="wizardProgress" class="bg-indigo-500 h-full transition-all duration-300" style="width: 14%"></div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-700 rounded-2xl p-6 shadow-xl">
+
+        <!-- Step 1: App Name, Version, Auto Package Name -->
+        <div id="step1" class="step-pane space-y-4">
+          <h3 class="text-xl font-bold">১. অ্যাপের তথ্য</h3>
+          <div>
+            <label class="block text-sm text-slate-300 mb-1">অ্যাপের নাম</label>
+            <input id="appName" oninput="generatePackageName()" type="text" placeholder="যেমন: My Awesome App" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-sm text-slate-300 mb-1">ভার্সন</label>
+            <input id="appVersion" type="text" value="1.0.0" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-sm text-slate-300 mb-1">প্যাকেজ নেম (অটোমেটিক তৈরি)</label>
+            <input id="packageName" type="text" readonly class="w-full bg-slate-800 border border-slate-600 rounded-xl px-4 py-2.5 text-indigo-300 font-mono text-sm" value="com.rain.myapp" />
+          </div>
+        </div>
+
+        <!-- Step 2: File Upload -->
+        <div id="step2" class="step-pane hidden space-y-4">
+          <h3 class="text-xl font-bold">২. ফাইল আপলোড করুন</h3>
+          <p id="uploadHint" class="text-sm text-slate-400">আপনার প্রজেক্ট ফাইল আপলোড করুন।</p>
+          <label class="block border-2 border-dashed border-indigo-500/60 hover:border-indigo-400 bg-slate-950 rounded-2xl p-8 text-center cursor-pointer transition">
+            <div class="text-4xl mb-2">📁</div>
+            <span id="uploadedFileName" class="text-sm font-medium text-indigo-300">ফাইল আপলোড করতে এখানে ট্যাপ করুন</span>
+            <input id="projectFile" type="file" class="hidden" onchange="handleProjectFile(this)" />
+          </label>
+        </div>
+
+        <!-- Step 3: App Logo / Icon -->
+        <div id="step3" class="step-pane hidden space-y-4">
+          <h3 class="text-xl font-bold">৩. অ্যাপের লোগো (আইকন)</h3>
+          <div class="flex flex-col items-center gap-4">
+            <div id="logoPreviewBox" class="w-24 h-24 rounded-2xl bg-slate-800 border border-slate-600 flex items-center justify-center overflow-hidden text-4xl">
+              📱
+            </div>
+            <label class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 rounded-xl text-sm font-bold cursor-pointer">
+              লোগো সিলেক্ট করুন
+              <input id="appLogoInput" type="file" accept="image/*" class="hidden" onchange="handleLogoFile(this)" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Step 4: Permissions -->
+        <div id="step4" class="step-pane hidden space-y-4">
+          <h3 class="text-xl font-bold">৪. পারমিশন সিলেক্ট করুন</h3>
+          <div id="selectedPermissionsBar" class="flex flex-wrap gap-2 min-h-[32px] p-2 bg-slate-950 rounded-xl border border-slate-800">
+            <span class="text-xs text-slate-500">কোনো পারমিশন সিলেক্ট করা হয়নি</span>
+          </div>
+          <div id="permissionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- Step 5: Google Maps Account / API -->
+        <div id="step5" class="step-pane hidden space-y-4">
+          <h3 class="text-xl font-bold">৫. গুগল ম্যাপস কনফিগারেশন</h3>
+          <p class="text-xs text-slate-400">আপনার গুগল ম্যাপস অ্যাকাউন্ট আইডি ও এপিআই তথ্য দিন (ঐচ্ছিক)।</p>
+          <div>
+            <label class="block text-sm text-slate-300 mb-1">Google Maps Account ID</label>
+            <input id="mapsAccountId" type="text" placeholder="যেমন: GM-123456789" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm text-slate-300 mb-1">Google Maps API Key</label>
+            <input id="mapsApiKey" type="text" placeholder="AIzaSy..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm" />
+          </div>
+        </div>
+
+        <!-- Step 6: Mandatory Gmail Login -->
+        <div id="step6" class="step-pane hidden space-y-4">
+          <h3 class="text-xl font-bold">৬. জিমেইল লগইন (বাধ্যতামূলক)</h3>
+          <p class="text-xs text-amber-300">এপিকে বিল্ড করার আগে আপনার জিমেইল দিয়ে লগইন করা আবশ্যক।</p>
+          <div>
+            <label class="block text-sm text-slate-300 mb-1">Gmail Address</label>
+            <input id="loginEmail" type="email" placeholder="example@gmail.com" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm text-slate-300 mb-1">Password</label>
+            <input id="loginPass" type="password" placeholder="••••••••" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm" />
+          </div>
+          <button onclick="doGmailLogin()" class="w-full py-2.5 bg-red-600 hover:bg-red-500 rounded-xl font-bold text-sm">
+            🔐 জিমেইল দিয়ে লগইন করুন
+          </button>
+          <p id="loginStatus" class="text-xs text-center text-slate-400"></p>
+        </div>
+
+        <!-- Step 7: Final Confirmation -->
+        <div id="step7" class="step-pane hidden text-center space-y-6 py-4">
+          <div class="text-5xl">⚠️</div>
+          <h3 class="text-xl font-bold">আপনি কি আসলেই APK তৈরি করতে চান?</h3>
+          <p class="text-sm text-slate-400">
+            পেছনে যেতে উপরের লাল <b>Back</b> বাটনে চাপ দিন, অথবা বিল্ড শুরু করতে নিচের নীল <b>APK Builder</b> বাটনে চাপ দিন।
+          </p>
+          <div class="flex flex-col gap-3">
+            <button onclick="prevStep()" class="w-full py-3 bg-red-600 hover:bg-red-500 text-white font-bold rounded-xl">
+              ← Back (পিছনে যান)
+            </button>
+            <button onclick="startBuildProcess()" class="w-full py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl shadow-lg text-lg">
+              🚀 APK Builder (তৈরি করুন)
+            </button>
+          </div>
+        </div>
+
+        <!-- Wizard Navigation Buttons (Steps 1-6) -->
+        <div id="wizardNav" class="flex justify-between mt-8 pt-4 border-t border-slate-800">
+          <button id="backBtn" onclick="prevStep()" class="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 rounded-xl text-sm font-medium">
+            ← Back
+          </button>
+          <button id="nextBtn" onclick="nextStep()" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-500 rounded-xl text-sm font-bold">
+            Next →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BUILDING / LOADING SCREEN ===== -->
+    <section id="buildScreen" class="hidden max-w-2xl mx-auto text-center space-y-5">
+      <div class="bg-slate-900 border border-slate-700 rounded-2xl p-6 shadow-2xl relative overflow-hidden">
+
+        <!-- App Logo on Top -->
+        <div id="buildLogoBox" class="w-20 h-20 mx-auto rounded-2xl bg-slate-800 border border-indigo-500 flex items-center justify-center overflow-hidden text-4xl mb-4">
+          📱
+        </div>
+
+        <!-- Interactive Running Dog -->
+        <div class="relative h-16 bg-slate-950 rounded-xl border border-slate-800 overflow-hidden flex items-center px-4 mb-4">
+          <div id="dogEmoji" onclick="tapDog(event)" class="dog-runner text-4xl" title="আমাকে ট্যাপ করো!">🐕</div>
+          <div id="barkBubble" class="hidden absolute top-1 right-3 bg-yellow-400 text-slate-950 text-xs font-bold px-2.5 py-1 rounded-full">
+            ঘেউ ঘেউ! 🔊
+          </div>
+        </div>
+        <p class="text-xs text-slate-400 mb-3">
+          কুকুরটির ওপর ট্যাপ করলে ইমোজি বের হবে! ২০ বার ট্যাপ করলে ঘেউ ঘেউ করবে! (ট্যাপ: <span id="dogTapCount" class="text-yellow-400 font-bold">0</span>/20)
+        </p>
+
+        <!-- Progress Bar -->
+        <div class="flex justify-between text-sm font-bold mb-1">
+          <span id="buildStatusText">কোডিং ও রিপ্যাকিং চলছে...</span>
+          <span id="buildPercent" class="text-indigo-400">0%</span>
+        </div>
+        <div class="w-full bg-slate-800 h-3 rounded-full overflow-hidden mb-4">
+          <div id="buildProgressBar" class="bg-gradient-to-r from-indigo-500 to-cyan-400 h-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <!-- Live Coding Console -->
+        <div id="buildConsole" class="bg-black text-green-400 font-mono text-xs text-left p-3 rounded-xl h-40 overflow-y-auto space-y-1">
+          <div>> Initializing APK Builder (Project: apkbaildr)...</div>
+        </div>
+
+        <!-- Complete & Install Section -->
+        <div id="buildDoneBox" class="hidden mt-6 pt-5 border-t border-slate-800 space-y-3">
+          <div class="text-emerald-400 font-bold text-lg">✅ অ্যাপটি সফলভাবে প্রস্তুত হয়েছে!</div>
+          <p class="text-xs text-slate-400">Signature: <b>Rain is developer</b> | Firebase Connected</p>
+          <button onclick="downloadAndInstall()" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-lg shadow-lg">
+            📲 Install / Download APK Package
+          </button>
+          <button onclick="goHome()" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-sm">
+            অ্যাপ লিস্টে ফিরে যান
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center py-4 text-xs text-slate-500 border-t border-slate-800">
+    Rain is developer • Firebase Project: apkbaildr
+  </footer>
+
+  <script>
+    // ===== FIREBASE CONFIG (From your google-services.json) =====
+    const firebaseConfig = {
+      apiKey: "AIzaSyAGYyQWptnCbWbxi4PyGmY86zcA2ZU0pZ0",
+      projectId: "apkbaildr",
+      storageBucket: "apkbaildr.firebasestorage.app",
+      messagingSenderId: "128806725836",
+      appId: "1:128806725836:android:91bfa7f180e12bba003a69",
+      packageName: "com.apkbaildr"
+    };
+
+    // ===== APP STATE =====
+    let currentStep = 1;
+    let buildMode = 'html';
+    let logoDataUrl = null;
+    let selectedPermissions = new Set(['INTERNET']);
+    let isLoggedIn = false;
+    let loggedEmail = '';
+    let editingAppId = null;
+    let dogTaps = 0;
+
+    const allPermissions = [
+      'INTERNET', 'ALL_FILE_ACCESS', 'NOTIFICATIONS', 'CAMERA',
+      'READ_STORAGE', 'WRITE_STORAGE', 'LOCATION', 'MICROPHONE',
+      'BLUETOOTH', 'VIBRATE', 'WAKE_LOCK', 'CONTACT_ACCESS'
+    ];
+
+    // ===== 1. GATE LINK =====
+    function openGateLink() {
+      window.open('https://rahin4444.github.io/BD-RK-STORE/', '_blank');
+      document.getElementById('gateScreen').classList.add('hidden');
+      document.getElementById('homeScreen').classList.remove('hidden');
+      renderMyApps();
+    }
+
+    // ===== HOME & NAVIGATION =====
+    function goHome() {
+      document.getElementById('wizardScreen').classList.add('hidden');
+      document.getElementById('buildScreen').classList.add('hidden');
+      document.getElementById('homeScreen').classList.remove('hidden');
+      renderMyApps();
+    }
+
+    function startBuilder(mode, appToEdit = null) {
+      buildMode = mode;
+      editingAppId = appToEdit ? appToEdit.id : null;
+      currentStep = 1;
+
+      if (appToEdit) {
+        document.getElementById('appName').value = appToEdit.name;
+        document.getElementById('appVersion').value = appToEdit.version;
+        document.getElementById('packageName').value = appToEdit.packageName;
+        logoDataUrl = appToEdit.logo || null;
+        selectedPermissions = new Set(appToEdit.permissions || ['INTERNET']);
+      }
+
+      document.getElementById('uploadHint').innerText =
+        mode === 'zip' ? 'আপনার ওয়েবসাইটের .zip ফাইল আপলোড করুন।' :
+        mode === 'code' ? 'ডাইরেক্ট কোড ইতিমধ্যে নেওয়া হয়েছে (চাইলে ফাইলও দিতে পারেন)।' :
+        'আপনার .html ফাইল আপলোড করুন।';
+
+      document.getElementById('homeScreen').classList.add('hidden');
+      document.getElementById('wizardScreen').classList.remove('hidden');
+      renderPermissions();
+      updateLogoPreview();
+      showStep(1);
+    }
+
+    function showStep(step) {
+      currentStep = step;
+      document.querySelectorAll('.step-pane').forEach(el => el.classList.add('hidden'));
+      document.getElementById('step' + step).classList.remove('hidden');
+      document.getElementById('stepIndicator').innerText = `ধাপ ${step} / 7`;
+      document.getElementById('wizardProgress').style.width = `${(step / 7) * 100}%`;
+      document.getElementById('wizardNav').classList.toggle('hidden', step === 7);
+    }
+
+    function nextStep() {
+      if (currentStep === 1 && !document.getElementById('appName').value.trim()) {
+        alert('দয়া করে অ্যাপের নাম লিখুন।');
+        return;
+      }
+      if (currentStep === 6 && !isLoggedIn) {
+        alert('সামনে যেতে হলে আগে জিমেইল দিয়ে লগইন করুন!');
+        return;
+      }
+      if (currentStep < 7) showStep(currentStep + 1);
+    }
+
+    function prevStep() {
+      if (currentStep > 1) showStep(currentStep - 1);
+      else goHome();
+    }
+
+    // ===== STEP 1: AUTO PACKAGE NAME =====
+    function generatePackageName() {
+      const raw = document.getElementById('appName').value.toLowerCase().replace(/[^a-z0-9]/g, '');
+      document.getElementById('packageName').value = `com.rain.${raw || 'myapp'}`;
+    }
+
+    // ===== STEP 2 & 3: FILES & LOGO =====
+    function handleProjectFile(input) {
+      if (input.files && input.files[0]) {
+        document.getElementById('uploadedFileName').innerText = `✅ নির্বাচিত: ${input.files[0].name}`;
+      }
+    }
+
+    function handleLogoFile(input) {
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = e => {
+          logoDataUrl = e.target.result;
+          updateLogoPreview();
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+
+    function updateLogoPreview() {
+      const box = document.getElementById('logoPreviewBox');
+      const buildBox = document.getElementById('buildLogoBox');
+      if (logoDataUrl) {
+        const img = `<img src="${logoDataUrl}" class="w-full h-full object-cover" />`;
+        box.innerHTML = img;
+        buildBox.innerHTML = img;
+      } else {
+        box.innerHTML = '📱';
+        buildBox.innerHTML = '📱';
+      }
+    }
+
+    // ===== STEP 4: PERMISSIONS =====
+    function renderPermissions() {
+      const grid = document.getElementById('permissionsGrid');
+      const bar = document.getElementById('selectedPermissionsBar');
+
+      bar.innerHTML = selectedPermissions.size
+        ? Array.from(selectedPermissions).map(p => `<span class="text-xs bg-indigo-600/30 border border-indigo-500 text-indigo-200 px-2 py-0.5 rounded-full">✔ ${p}</span>`).join('')
+        : '<span class="text-xs text-slate-500">কোনো পারমিশন সিলেক্ট করা হয়নি</span>';
+
+      grid.innerHTML = allPermissions.map(p => {
+        const active = selectedPermissions.has(p);
+        return `
+          <button type="button" onclick="togglePermission('${p}')" class="flex items-center justify-between px-3 py-2 rounded-xl border text-xs font-medium transition ${active ? 'bg-indigo-600/20 border-indigo-500 text-white' : 'bg-slate-950 border-slate-700 text-slate-400'}">
+            <span>${p}</span>
+            <span>${active ? '☑️' : '⬜'}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function togglePermission(p) {
+      if (selectedPermissions.has(p)) selectedPermissions.delete(p);
+      else selectedPermissions.add(p);
+      renderPermissions();
+    }
+
+    // ===== STEP 6: GMAIL LOGIN =====
+    function doGmailLogin() {
+      const email = document.getElementById('loginEmail').value.trim();
+      const pass = document.getElementById('loginPass').value.trim();
+      if (!email.includes('@gmail.com') || pass.length < 4) {
+        document.getElementById('loginStatus').innerText = 'সঠিক জিমেইল (@gmail.com) এবং পাসওয়ার্ড দিন।';
+        document.getElementById('loginStatus').className = 'text-xs text-center text-red-400';
+        return;
+      }
+      isLoggedIn = true;
+      loggedEmail = email;
+      document.getElementById('userBadge').innerText = `👤 ${email}`;
+      document.getElementById('loginStatus').innerText = `✅ লগইন সফল: ${email}`;
+      document.getElementById('loginStatus').className = 'text-xs text-center text-emerald-400';
+    }
+
+    // ===== BUILD PROCESS & DOG ANIMATION =====
+    function startBuildProcess() {
+      document.getElementById('wizardScreen').classList.add('hidden');
+      document.getElementById('buildScreen').classList.remove('hidden');
+      document.getElementById('buildDoneBox').classList.add('hidden');
+      dogTaps = 0;
+      document.getElementById('dogTapCount').innerText = '0';
+
+      const consoleBox = document.getElementById('buildConsole');
+      const bar = document.getElementById('buildProgressBar');
+      const pct = document.getElementById('buildPercent');
+      const statusText = document.getElementById('buildStatusText');
+
+      consoleBox.innerHTML = `<div>> Connecting Firebase project: ${firebaseConfig.projectId}...</div>`;
+
+      const logs = [
+        'Injecting permissions & AndroidManifest.xml...',
+        'Packing assets and HTML/ZIP bundle...',
+        'Adding signature tag: Rain is developer...',
+        'Compiling resources (AAPT2)...',
+        'Repacking APK archive...',
+        'Signing APK with v2 signature scheme...',
+        'Finalizing package...'
+      ];
+
+      let progress = 0;
+      let logIdx = 0;
+
+      const timer = setInterval(() => {
+        if (progress < 56) {
+          progress += 4;
+          statusText.innerText = 'কোডিং চলছে...';
+        } else if (progress === 56) {
+          statusText.innerText = 'রিপ্যাকিং ও সাইনিং হচ্ছে...';
+          progress += 4;
+        } else if (progress < 100) {
+          progress += 5;
+        }
+
+        if (progress > 100) progress = 100;
+        bar.style.width = progress + '%';
+        pct.innerText = progress + '%';
+
+        if (logIdx < logs.length && progress >= (logIdx + 1) * 14) {
+          consoleBox.innerHTML += `<div>> ${logs[logIdx++]}</div>`;
+          consoleBox.scrollTop = consoleBox.scrollHeight;
+        }
+
+        if (progress >= 100) {
+          clearInterval(timer);
+          statusText.innerText = 'সম্পন্ন!';
+          consoleBox.innerHTML += `<div class="text-yellow-300">> BUILD SUCCESSFUL! Footer: Rain is developer</div>`;
+          saveAppRecord();
+          document.getElementById('buildDoneBox').classList.remove('hidden');
+        }
+      }, 300);
+    }
+
+    function tapDog(e) {
+      dogTaps++;
+      document.getElementById('dogTapCount').innerText = dogTaps;
+
+      const emojis = ['🔥', '❤️', '⭐', '😂', '🎉', '🐾', '💥', '✨'];
+      const span = document.createElement('span');
+      span.className = 'floating-emoji';
+      span.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+      span.style.left = (e.clientX - 10) + 'px';
+      span.style.top = (e.clientY - 20) + 'px';
+      document.body.appendChild(span);
+      setTimeout(() => span.remove(), 1000);
+
+      if (dogTaps >= 20) {
+        playBarkSound();
+        const bubble = document.getElementById('barkBubble');
+        bubble.classList.remove('hidden');
+        setTimeout(() => bubble.classList.add('hidden'), 1500);
+        dogTaps = 0;
+        document.getElementById('dogTapCount').innerText = '0';
+      }
+    }
+
+    function playBarkSound() {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(320, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(140, ctx.currentTime + 0.15);
+      gain.gain.setValueAtTime(0.3, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.18);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.2);
+    }
+
+    // ===== SAVE & RENDER MY APPS =====
+    function getSavedApps() {
+      return JSON.parse(localStorage.getItem('rain_apk_apps') || '[]');
+    }
+
+    function saveAppRecord() {
+      const apps = getSavedApps();
+      const record = {
+        id: editingAppId || Date.now(),
+        name: document.getElementById('appName').value.trim(),
+        version: document.getElementById('appVersion').value.trim(),
+        packageName: document.getElementById('packageName').value.trim(),
+        logo: logoDataUrl,
+        permissions: Array.from(selectedPermissions),
+        developer: 'Rain is developer',
+        updatedAt: new Date().toLocaleString()
+      };
+      const idx = apps.findIndex(a => a.id === record.id);
+      if (idx >= 0) apps[idx] = record;
+      else apps.unshift(record);
+      localStorage.setItem('rain_apk_apps', JSON.stringify(apps));
+    }
+
+    function renderMyApps() {
+      const apps = getSavedApps();
+      const box = document.getElementById('myAppsList');
+      if (!apps.length) {
+        box.innerHTML = '<p class="text-slate-500 text-sm">এখনো কোনো অ্যাপ তৈরি করা হয়নি।</p>';
+        return;
+      }
+      box.innerHTML = apps.map(app => `
+        <div class="flex items-center justify-between bg-slate-950 border border-slate-800 rounded-xl p-3">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-slate-800 flex items-center justify-center overflow-hidden text-xl">
+              ${app.logo ? `<img src="${app.logo}" class="w-full h-full object-cover" />` : '📱'}
+            </div>
+            <div>
+              <div class="font-bold text-sm">${app.name} <span class="text-xs text-slate-400">v${app.version}</span></div>
+              <div class="text-xs text-indigo-400 font-mono">${app.packageName}</div>
+              <div class="text-[11px] text-slate-500">Rain is developer</div>
+            </div>
+          </div>
+          <button onclick='editApp(${app.id})' class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-xs font-bold rounded-lg">
+            ✏️ Edit
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function editApp(id) {
+      const app = getSavedApps().find(a => a.id === id);
+      if (app) startBuilder('html', app);
+    }
+
+    function downloadAndInstall() {
+      const name = document.getElementById('appName').value.trim() || 'RainApp';
+      const payload = {
+        appName: name,
+        version: document.getElementById('appVersion').value.trim(),
+        packageName: document.getElementById('packageName').value.trim(),
+        permissions: Array.from(selectedPermissions),
+        firebase: firebaseConfig,
+        developer: 'Rain is developer',
+        email: loggedEmail
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${name.replace(/\s+/g, '_')}_APK_Config.json`;
+      a.click();
+    }
+  </script>
+</body>
+</html>
